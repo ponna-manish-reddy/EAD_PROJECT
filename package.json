@@ -1,0 +1,23 @@
+{
+  "name": "student-attendance-tracker",
+  "version": "1.0.0",
+  "description": "Student attendance tracker built with HTML, CSS, JS, Node.js, and MongoDB.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed:students": "node scripts/seed-students.js"
+  },
+  "keywords": [
+    "attendance",
+    "student",
+    "mongodb",
+    "express"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.2",
+    "mongoose": "^8.13.2"
+  }
+}

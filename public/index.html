@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Attendance Tracker</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <main id="authView" class="auth-layout">
+        <section class="auth-hero">
+          <p class="eyebrow">College Attendance System</p>
+          <h1>Login First, Then Manage Attendance by Section.</h1>
+          <p class="hero-copy">
+            Add sections, assign students to them, mark subject-wise attendance in
+            a few clicks, and let students see only their own records.
+          </p>
+        </section>
+
+        <section class="panel auth-card">
+          <div class="auth-toggle">
+            <button id="showTeacherLoginForm" type="button">Teacher Login</button>
+            <button id="showLoginForm" type="button" class="secondary">Student Login</button>
+            <button id="showRegisterForm" type="button" class="secondary">Create Account</button>
+          </div>
+
+          <form id="teacherLoginForm" class="stack">
+            <h2>Teacher Login</h2>
+            <input type="text" id="teacherUsername" placeholder="Username" required />
+            <input type="password" id="teacherPassword" placeholder="Password" required />
+            <button type="submit">Enter Main Page</button>
+            <p class="form-note">Default teacher login: admin / admin123</p>
+          </form>
+
+          <form id="loginForm" class="stack">
+            <h2>Login</h2>
+            <input type="text" id="loginRollNumber" placeholder="Roll number" required />
+            <input type="password" id="loginPassword" placeholder="Password" required />
+            <button type="submit">Enter Main Page</button>
+          </form>
+
+          <form id="registerForm" class="stack hidden">
+            <h2>Create Account</h2>
+            <input type="text" id="registerRollNumber" placeholder="Roll number" required />
+            <input type="password" id="registerPassword" placeholder="Create password" required />
+            <button type="submit">Create Account</button>
+            <p class="form-note">
+              Registration only works for roll numbers that already exist in the
+              college student list.
+            </p>
+          </form>
+        </section>
+      </main>
+
+      <main id="appView" class="hidden">
+        <header class="dashboard-head">
+          <div>
+            <p class="eyebrow">Student Attendance Tracker</p>
+            <h1>Attendance Dashboard</h1>
+            <p id="studentIdentity" class="hero-copy compact-copy">
+              Logged in student details will appear here.
+            </p>
+          </div>
+          <div class="mode-switch">
+            <button id="showAdminView" type="button">Teacher View</button>
+            <button id="showStudentView" type="button" class="secondary">My Attendance</button>
+            <button id="logoutButton" type="button" class="ghost-button">Logout</button>
+          </div>
+        </header>
+
+        <section id="adminView" class="app-view">
+          <div class="grid">
+            <section class="panel">
+              <h2>Add Section</h2>
+              <form id="sectionForm" class="stack">
+                <input type="text" id="sectionName" placeholder="Section name" required />
+                <input type="text" id="sectionCode" placeholder="Section code" required />
+                <button type="submit">Save Section</button>
+              </form>
+            </section>
+
+            <section class="panel">
+              <h2>Add Subject</h2>
+              <form id="subjectForm" class="stack">
+                <input type="text" id="subjectName" placeholder="Subject name" required />
+                <button type="submit">Save Subject</button>
+              </form>
+            </section>
+
+            <section class="panel panel-wide">
+              <div class="panel-header">
+                <h2>Assign Subjects To Section</h2>
+                <select id="subjectAssignmentSection"></select>
+              </div>
+              <form id="subjectAssignmentForm" class="stack">
+                <div id="subjectAssignmentList" class="subject-checklist empty-state">
+                  Add sections and subjects to assign them.
+                </div>
+                <button type="submit">Save Section Subjects</button>
+              </form>
+            </section>
+
+            <section class="panel panel-wide">
+              <h2>Add Student</h2>
+              <form id="studentForm" class="stack student-form-grid">
+                <input type="text" id="studentName" placeholder="Student name" required />
+                <input type="text" id="rollNumber" placeholder="Roll number" required />
+                <select id="studentSection" required></select>
+                <button type="submit">Save Student</button>
+              </form>
+            </section>
+
+            <section class="panel panel-wide">
+              <div class="panel-header">
+                <div>
+                  <h2>Mark Attendance</h2>
+                  <p class="form-note">Students start as present. Tap only the absentees, then confirm.</p>
+                </div>
+                <div class="inline-controls">
+                  <select id="attendanceSection"></select>
+                  <select id="attendanceSubject"></select>
+                  <input type="date" id="attendanceDate" />
+                </div>
+              </div>
+
+              <div class="attendance-toolbar">
+                <button id="markAllPresent" type="button">Mark All Present</button>
+                <button id="markAllAbsent" type="button" class="secondary">Mark All Absent</button>
+              </div>
+
+              <form id="attendanceForm">
+                <div id="attendanceList" class="attendance-list empty-state">
+                  Add sections, students, and subjects to start.
+                </div>
+                <button type="submit">Confirm Attendance</button>
+              </form>
+            </section>
+
+            <section class="panel panel-wide">
+              <div class="panel-header">
+                <h2>Attendance Summary</h2>
+                <button id="exportButton" type="button" class="secondary">
+                  Export CSV
+                </button>
+              </div>
+              <div class="report-filters">
+                <select id="reportSection"></select>
+                <select id="reportSubject"></select>
+                <input type="date" id="dateFrom" />
+                <input type="date" id="dateTo" />
+                <button id="refreshReport" type="button">Refresh Report</button>
+              </div>
+              <div class="summary-strip">
+                <div>
+                  <span>Selected Section</span>
+                  <strong id="reportSectionLabel">All Sections</strong>
+                </div>
+                <div>
+                  <span>Selected Subject</span>
+                  <strong id="reportSubjectLabel">All Subjects</strong>
+                </div>
+                <div>
+                  <span>Total Sessions</span>
+                  <strong id="totalSessions">0</strong>
+                </div>
+                <div>
+                  <span>Total Students</span>
+                  <strong id="studentCount">0</strong>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Roll No.</th>
+                      <th>Section</th>
+                      <th>Present</th>
+                      <th>Sessions</th>
+                      <th>Percentage</th>
+                    </tr>
+                  </thead>
+                  <tbody id="reportBody">
+                    <tr>
+                      <td colspan="6" class="muted-cell">No report data yet.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section id="studentView" class="app-view hidden">
+          <div class="panel panel-wide">
+            <div class="panel-header">
+              <div>
+                <h2>My Attendance</h2>
+                <p class="form-note">Your subject-wise attendance appears below.</p>
+              </div>
+              <div class="report-filters compact-filters">
+                <input type="date" id="studentDateFrom" />
+                <input type="date" id="studentDateTo" />
+                <button id="refreshStudentReport" type="button">Refresh My Report</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Subject</th>
+                    <th>Present</th>
+                    <th>Sessions</th>
+                    <th>Percentage</th>
+                  </tr>
+                </thead>
+                <tbody id="studentReportBody">
+                  <tr>
+                    <td colspan="4" class="muted-cell">Login to view your attendance.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <div id="toast" class="toast hidden"></div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
